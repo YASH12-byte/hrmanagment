@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseHR - HR Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-gradient"></div>
+    <section class="auth-screen" id="authScreen">
+      <div class="auth-card glass">
+        <div class="auth-brand">
+          <div class="logo">P</div>
+          <div>
+            <h1>PulseHR</h1>
+            <p>Login to continue to HR dashboard</p>
+          </div>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="btn tab-btn active" id="loginTabBtn" type="button">Login</button>
+          <button class="btn tab-btn" id="registerTabBtn" type="button">Register</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" type="text" required />
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" required />
+          <button class="btn btn-primary" type="submit">Login</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <label for="registerUsername">Create Username</label>
+          <input id="registerUsername" type="text" required />
+          <label for="registerPassword">Create Password</label>
+          <input id="registerPassword" type="password" required />
+          <button class="btn btn-primary" type="submit">Register</button>
+        </form>
+
+        <p class="auth-feedback" id="authFeedback"></p>
+      </div>
+    </section>
+
+    <div class="app-shell hidden" id="appShell">
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          <h1>PulseHR</h1>
+          <p>Smart HR Management System</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <input id="searchInput" type="search" placeholder="Search employee, module..." />
+        <button id="notifyBtn" class="btn">Notifications</button>
+        <button id="logoutBtn" class="btn">Logout</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar glass">
+        <h2>Core Modules</h2>
+        <nav id="moduleNav"></nav>
+      </aside>
+
+      <section class="content">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <section class="glass panel">
+          <div class="panel-head">
+            <h2>HR Operations Hub</h2>
+            <button class="btn btn-primary" id="runInsightsBtn">Run AI Insights</button>
+          </div>
+          <p>
+            Manage employees, attendance, payroll, hiring, analytics, and AI workflows from a
+            single user-friendly dashboard.
+          </p>
+          <div class="module-grid" id="moduleGrid"></div>
+        </section>
+      </section>
+
+      <aside class="assistant glass">
+        <h2>AI HR Assistant</h2>
+        <div id="chatMessages" class="chat"></div>
+        <form id="chatForm">
+          <input id="chatInput" type="text" placeholder="Ask about leave, policy, payroll..." />
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </aside>
+    </main>
+
+    <template id="moduleCardTemplate">
+      <article class="module-card">
+        <h3></h3>
+        <p></p>
+        <div class="tags"></div>
+        <button class="btn">Open</button>
+      </article>
+    </template>
+
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
